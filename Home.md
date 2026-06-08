@@ -71,6 +71,6 @@ Both the API and the dashboard are hosted on MonsterASP.net, a free ASP.NET host
 The dashboard, being a Blazor WASM app, required a specific deployment structure. The SDK generates a web.config that registers the correct MIME types for WebAssembly files and sets up URL rewrite rules for SPA routing. Getting this structure right on the host was the last hurdle before the dashboard was fully functional.
 
 ## Wrap-up
-The project ended up covering a lot more ground than initially expected, from database schema design and migration issues to JWT auth, localization pipelines, and deploying a WebAssembly frontend. The biggest recurring theme was running into SQL Server-specific behavior that didn't surface during local development, which made the deployment phase more iterative than planned.
+The project ended up covering a lot more ground than initially expected, from database schema design and migration issues to JWT auth, localization pipelines, and deploying a WebAssembly frontend. The biggest recurring theme was trying to add a functionality, then finding out there are much more steps and challenges than originally expected.
 
 The end result is a fully deployed system: a Unity game client submitting telemetry, a live API processing and storing that data, and a web dashboard where staff can log in and review player activity with full dialogue transcripts in multiple languages.
