@@ -19,7 +19,7 @@ Game players use full ASP.NET Core Identity, while staff use a separate, lighter
 
 Once a staff member logs in, they receive a JWT token that encodes their role and group assignment. This token is then used throughout the dashboard to determine what data they're allowed to see, caretakers only see their own group's players, while admins and scientists have full visibility.
 
-<img width="1200" height="163" alt="diagram_login" src="https://github.com/user-attachments/assets/3fbfc954-a509-4087-bff8-606703b359ac" />
+<img width="1000" height="163" alt="diagram_login" src="https://github.com/user-attachments/assets/3fbfc954-a509-4087-bff8-606703b359ac" />
 
 
 
