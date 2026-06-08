@@ -8,6 +8,34 @@ The API was built using ASP.NET Core Minimal APIs and serves as the central hub 
 
 To keep the two clients separated at the network level, separate CORS policies were set up. The Unity game has its own policy with specific allowed origins, while the dashboard uses a more open policy suited for a web client. Every endpoint group is explicitly assigned one of these policies.
 
+flowchart TB
+    Unity["🎮 Unity Game Client\nPlayerPrefs token storage"]
+    Blazor["🌐 Blazor WASM Dashboard\nlocalStorage token storage"]
+
+    subgraph API["ASP.NET Core REST API · gloviralimpact.runasp.net"]
+        direction TB
+        subgraph UP["UnityPolicy CORS"]
+            CE["/client\nregister · login · gamestats · conversations"]
+        end
+        subgraph DP["DashboardPolicy CORS"]
+            SE["/staff  ·  login · register"]
+            DE["/dashboard  ·  users · stats · conversations · groups"]
+            LE["/localization  ·  {language}"]
+        end
+    end
+
+    UsersDb[("UsersDb\nplayers · stats · conversations")]
+    StaffDb[("StaffDb\nstaff accounts")]
+    LocDb[("LocalizationDb\n4,000+ dialogue entries")]
+
+    Unity -- "JWT Bearer" --> UP
+    Blazor -- "JWT Bearer" --> DP
+
+    CE --> UsersDb
+    SE --> StaffDb
+    DE --> UsersDb
+    LE --> LocDb
+
 ## Authentication & Authorization
 One of the more interesting challenges was handling two completely different types of users in the same application, being game players and staff members (caretakers, scientists, admins).
 
