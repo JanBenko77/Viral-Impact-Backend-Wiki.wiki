@@ -30,7 +30,7 @@ Most of the tricky moments in this project happened here. The localization table
 
 Another issue came from SQL Server's case-insensitive collation conflicting with .NET's case-sensitive string comparisons during the localization import, which caused duplicate key violations that weren't obvious at first. Once diagnosed, the fix was straightforward.
 
-<img width="1100" height="628" alt="diagram_dbcontext" src="https://github.com/user-attachments/assets/1df84b2a-bc39-4f7c-a803-5f64a96458fe" />
+<img width="1100" height="458" alt="diagram_dbcontext" src="https://github.com/user-attachments/assets/1df84b2a-bc39-4f7c-a803-5f64a96458fe" />
 
 
 ## Localization Pipeline
