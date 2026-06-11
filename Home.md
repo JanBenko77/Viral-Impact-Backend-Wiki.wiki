@@ -9,8 +9,6 @@ This meant building two things: a REST API that the Unity game could talk to, an
 The API was built using ASP.NET Core Minimal APIs and serves as the central hub for everything. It handles two very different clients, the Unity game and the Blazor dashboard, each with their own rules around what they can access and from where.
 
 To keep the two clients separated at the network level, separate CORS policies were set up. The Unity game has its own policy with specific allowed origins, while the dashboard uses a more open policy suited for a web client. Every endpoint group is explicitly assigned one of these policies.
-<img width="1200" height="350" alt="diagram" src="https://github.com/user-attachments/assets/945353c4-f34e-4836-910f-79276ddfae12" />
-<img width="1200" height="350" alt="image" src="https://github.com/user-attachments/assets/e38b528f-d66e-40de-8b8f-5ef136238f71" />
 <img width="973" height="456" alt="image" src="https://github.com/user-attachments/assets/e38b528f-d66e-40de-8b8f-5ef136238f71" />
 
 
